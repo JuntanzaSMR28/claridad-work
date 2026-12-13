@@ -1,0 +1,8 @@
+name = "claridad-work-api"
+main = "src/index.ts"
+compatibility_date = "2025-05-01"
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+ALLOWED_ORIGINS = "http://localhost:5173"
+DAILY_LIMIT_PER_IP = "5"
