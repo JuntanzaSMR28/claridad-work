@@ -1,5 +1,7 @@
 # ClaridadWork
 
+**Demo pública (instalable como PWA en el celular):** https://juntanzasmr28.github.io/claridad-work/
+
 Copiloto open-source e instalable en el celular (PWA) para acompañar a postulantes en procesos de selección (pensado inicialmente para perfiles administrativos y operativos en Colombia, adaptable a cualquier país).
 
 ## Qué resuelve

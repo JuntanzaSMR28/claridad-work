@@ -59,7 +59,11 @@ export function App() {
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <img src="/icon.svg" alt="ClaridadWork" className="h-8 w-8 rounded-lg" />
+            <img
+              src={`${import.meta.env.BASE_URL}icon.svg`}
+              alt="ClaridadWork"
+              className="h-8 w-8 rounded-lg"
+            />
             <div>
               <h1 className="text-base font-bold leading-tight text-slate-900">ClaridadWork</h1>
               <p className="text-[11px] text-slate-500">Tu copiloto de procesos de selección</p>
