@@ -113,7 +113,11 @@ export function App() {
 
       <main className="mx-auto max-w-3xl px-4 py-5">
         {activeTab === 'scanner' && (
-          <ScannerView profile={profile} onSaveApplication={handleSaveApplication} />
+          <ScannerView
+            profile={profile}
+            onSaveApplication={handleSaveApplication}
+            onOpenProfile={() => setActiveTab('profile')}
+          />
         )}
         {activeTab === 'tracker' && (
           <TrackerView

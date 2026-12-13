@@ -25,14 +25,19 @@ import type {
 } from '../../domain/types';
 import { compressScreenshot, type CompressedImage } from '../../services/imageCompressor';
 import { extractTextFromImage } from '../../services/ocr';
-import { requestWebVerification } from '../../services/workerClient';
+import { requestWebVerification, resolveWorkerUrl } from '../../services/workerClient';
 
 interface ScannerViewProps {
   profile: CandidateProfile;
   onSaveApplication: (app: Omit<JobApplication, 'id'>) => Promise<void>;
+  onOpenProfile: () => void;
 }
 
-export function ScannerView({ profile, onSaveApplication }: ScannerViewProps) {
+export function ScannerView({
+  profile,
+  onSaveApplication,
+  onOpenProfile,
+}: ScannerViewProps) {
   const [rawText, setRawText] = useState('');
   const [sourceUrl, setSourceUrl] = useState('');
   const [screenshot, setScreenshot] = useState<CompressedImage | null>(null);
@@ -201,6 +206,7 @@ export function ScannerView({ profile, onSaveApplication }: ScannerViewProps) {
   };
 
   const hasAnalysis = Boolean(localResult || webResult);
+  const hasWorkerConfigured = Boolean(resolveWorkerUrl(profile));
 
   return (
     <div className="space-y-5">
@@ -319,20 +325,38 @@ export function ScannerView({ profile, onSaveApplication }: ScannerViewProps) {
                 : 'Analizar local (gratis / offline)'}
             </button>
 
-            <button
-              type="button"
-              onClick={runWebVerification}
-              disabled={isVerifyingWeb || (!rawText.trim() && !screenshot)}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              {isVerifyingWeb ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Globe className="h-4 w-4" />
-              )}
-              {isVerifyingWeb ? 'Verificando en internet...' : 'Verificar empresa y vacante en web'}
-            </button>
+            {hasWorkerConfigured && (
+              <button
+                type="button"
+                onClick={runWebVerification}
+                disabled={isVerifyingWeb || (!rawText.trim() && !screenshot)}
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                {isVerifyingWeb ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Globe className="h-4 w-4" />
+                )}
+                {isVerifyingWeb ? 'Verificando en internet...' : 'Verificar empresa y vacante en web'}
+              </button>
+            )}
           </div>
+
+          {!hasWorkerConfigured && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+              <span>
+                <strong>Modo avanzado opcional:</strong> conecta tu propio Worker + Gemini para
+                contrastar empresas en Google automáticamente.
+              </span>
+              <button
+                type="button"
+                onClick={onOpenProfile}
+                className="font-semibold text-sky-700 hover:text-sky-800 hover:underline"
+              >
+                Configurar en Mi Perfil →
+              </button>
+            </div>
+          )}
 
           {webError && (
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
