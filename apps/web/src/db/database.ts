@@ -74,6 +74,7 @@ export async function importBackupJSON(raw: string): Promise<number> {
       ...parsed.profile,
       id: 'default',
       customGeminiKey: current.customGeminiKey,
+      customWorkerUrl: current.customWorkerUrl,
     });
   }
   const sanitized = parsed.applications.map(({ id: _id, ...rest }) => rest);
